@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<section class="student-welcome">
+  <div class="profile-head">
+    <div class="avatar-wrap">
+      {% if student.profile_photo %}<img class="profile-avatar" src="{{url_for('static',filename='uploads/'+student.profile_photo)}}" alt="Student profile photo">
+      {% else %}<div class="profile-avatar avatar-placeholder">{{student.full_name[:1]|upper}}</div>{% endif %}
+    </div>
+    <div class="profile-copy"><p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p><h1>Hello, {{student.full_name}}! 👋</h1><p>Class {{student.class_no}} · Keep learning and growing every day.</p><span class="student-handle">@{{student.username}}</span></div>
+  </div>
+  <details class="profile-edit"><summary>✏️ Edit profile &amp; profile picture</summary>
+    <form method="post" action="{{url_for('update_profile')}}" enctype="multipart/form-data" class="profile-form">
+      <label for="full_name">Student name</label><input id="full_name" name="full_name" value="{{student.full_name}}" maxlength="100" required>
+      <label for="profile_photo">Profile picture (PNG/JPG/WEBP, max 2 MB)</label><input id="profile_photo" name="profile_photo" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,image/*">
+      <button class="primary" type="submit">Save profile</button>
+    </form>
+  </details>
+</section>
+
+<section class="stats student-stats">
+  <div class="stat"><strong>{{total_lessons}}</strong><span>Total lessons</span></div>
+  <div class="stat"><strong>{{completed}}</strong><span>Completed</span></div>
+  <div class="stat"><strong>{{pending}}</strong><span>Pending</span></div>
+  <div class="stat"><strong>{{earned}}/{{possible}}</strong><span>Total quiz marks</span></div>
+</section>
+
+<section class="card progress-card">
+  <div class="heading"><div><p class="eyebrow">YOUR PERFORMANCE</p><h2>📊 Progress report</h2></div><strong class="progress-percent">{{(completed / total_lessons * 100)|round|int if total_lessons else 0}}%</strong></div>
+  <div class="progress-track"><span style="width:{{(completed / total_lessons * 100) if total_lessons else 0}}%"></span></div>
+  <p class="muted">{{completed}} of {{total_lessons}} lessons completed. A lesson is marked complete after you submit its quiz.</p>
+  <div class="subject-progress-grid">
+  {% for p in subject_progress %}<div class="subject-progress"><div><b>{{p.name}}</b><small>{{p.done}} / {{p.total}} lessons</small></div><div class="mini-track"><span style="width:{{p.percent}}%"></span></div></div>{% endfor %}
+  </div>
+  {% if total_lessons and completed == total_lessons %}<a class="button primary certificate-button" href="{{url_for('certificate')}}">🏅 View completion certificate</a>
+  {% else %}<p class="certificate-locked">🏅 Certificate unlock hoga jab tamam lessons complete ho jayenge.</p>{% endif %}
+</section>
+
+<section class="subject-section"><div class="heading"><div><p class="eyebrow">LEARN BY SUBJECT</p><h2>📚 My Subjects &amp; Topics</h2></div><span class="muted">{{subjects|length}} subjects · Class {{student.class_no}}</span></div>
+{% for subject in subjects %}
+  {% set items=lessons|selectattr('subject','equalto',subject)|list %}
+  {% set links=resources|selectattr('subject','equalto',subject)|list %}
+  <section class="subject-block">
+    <div class="subject-title"><h3>{{'🔢' if subject=='Maths' else '📖' if subject=='English' else '🔬' if subject=='Science' else '💻' if subject=='Computer' else '📚'}} {{subject}}</h3><span>{{items|selectattr('score','ne',none)|list|length}} / {{items|length}} completed</span></div>
+    {% if items %}<div class="lesson-grid">{% for l in items %}<a class="lesson-tile" href="{{url_for('lesson',lid=l.id)}}"><span class="tile-icon">{{'✅' if l.score is not none else '📘'}}</span><b>{{l.title}}</b>{% if l.score is not none %}<small class="score">Best result: {{l.score}}/{{l.total}}</small><small class="status-done">Completed</small>{% else %}<small class="muted">Not attempted yet</small><small class="status-pending">Pending</small>{% endif %}<span class="tile-link">Open lesson →</span></a>{% endfor %}</div>{% else %}<p class="muted">No topics have been added for this subject yet.</p>{% endif %}
+    <div class="resource-list"><h4>🎬 Learning links, videos &amp; PDF notes</h4>{% if links %}{% for r in links %}<a class="resource-link" href="{{r.url}}" target="_blank" rel="noopener noreferrer"><span>{{'🎥' if r.kind=='Video' else '📄' if r.kind=='PDF' else '🌐'}}</span><span><b>{{r.title}}</b><small>{{r.kind}} · Open resource ↗</small></span></a>{% endfor %}{% else %}<p class="muted">Is subject ke learning links abhi add nahi hue. Naye videos aur notes ke liye apne teacher/admin se rabta karein.</p>{% endif %}</div>
+  </section>
+{% endfor %}
+{% if not subjects %}<div class="card">Abhi aapki class ke subjects set nahi kiye gaye. Admin se rabta karein.</div>{% endif %}
+</section>
+{% endblock %}

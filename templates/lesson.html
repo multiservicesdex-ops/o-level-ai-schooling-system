@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}{{lesson.title}}{% endblock %}
+{% block content %}
+<a href="{{url_for('dashboard')}}" class="back">← Dashboard</a>
+<section class="card lesson-content">
+  <p class="eyebrow">CLASS {{lesson.class_no}} · {{lesson.subject}}</p>
+  <h1>{{lesson.title}}</h1>
+  <div class="teacher-banner"><strong>🧑‍🏫 AI Teacher for {{lesson.subject}}</strong><span>Har subject mein madad · Simple English + Urdu explanation</span></div>
+  <div class="language-tabs">
+    <button class="secondary" onclick="showLanguage('english')">English</button>
+    <button class="secondary" onclick="showLanguage('urdu')">اردو</button>
+    <button class="primary" onclick="speakLesson('english')">🔊 Listen – English</button>
+    <button class="primary" onclick="speakLesson('urdu')">🔊 سنیں – اردو</button>
+  </div>
+  <div id="english" class="lesson-language"><h3>Lesson explanation</h3><p>{{lesson.body}}</p></div>
+  <div id="urdu" class="lesson-language" hidden dir="rtl"><h3>سبق کی وضاحت</h3><p>{{lesson.urdu or 'اس سبق کی اردو وضاحت ابھی شامل نہیں کی گئی۔'}}</p></div>
+  <section class="askbox">
+    <h3>🙋 Ask your AI Teacher</h3>
+    <p class="muted">Ask anything about this {{lesson.subject}} topic. Teacher will explain in both English and Urdu.</p>
+    <textarea id="question" rows="3" maxlength="1000" placeholder="Type your question / اپنا سوال لکھیں..."></textarea>
+    <button class="primary" onclick="askTeacher()">Ask AI Teacher</button>
+    <p id="teacherStatus" class="muted" role="status"></p>
+    <div id="answer" class="bilingual-answer" hidden>
+      <div class="answer-part"><div class="answer-heading"><h4>English explanation</h4><button class="secondary" onclick="speakAnswer('english')">🔊 Listen English</button></div><p id="answerEnglish"></p></div>
+      <div class="answer-part" dir="rtl"><div class="answer-heading"><h4>اردو میں وضاحت</h4><button class="secondary" onclick="speakAnswer('urdu')">🔊 اردو میں سنیں</button></div><p id="answerUrdu"></p></div>
+    </div>
+  </section>
+</section>
+<section class="card">
+  <h2>📝 Quick practice quiz</h2><p class="muted">Choose the best answer for each question.</p>
+  <form method="post" action="{{url_for('save_result',lid=lesson.id)}}" id="quizform">
+    <input type="hidden" name="score" id="score"><input type="hidden" name="total" value="{{quiz|length}}">
+    {% for q in quiz %}{% set qi=loop.index0 %}<div class="question"><b>{{loop.index}}. {{q.q}}</b>{% for option in q.options %}<label class="option"><input type="radio" name="q{{qi}}" value="{{loop.index0}}" required> {{option}}</label>{% endfor %}<small class="explain" id="ex{{qi}}"></small></div>{% endfor %}
+    <button type="button" class="primary" onclick="gradeQuiz()">Submit quiz</button><span id="grade" class="grade"></span>
+  </form>
+  {% if result %}<p class="successline">Your saved result: {{result.score}} / {{result.total}}</p>{% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const quiz={{quiz|tojson}};
+const lessonId={{lesson.id|tojson}};
+let bilingualAnswer={english:'',urdu:''};
+function gradeQuiz(){let score=0;for(let i=0;i<quiz.length;i++){let v=document.querySelector('input[name="q'+i+'"]:checked');if(!v){alert('Please answer every question.');return;}let correct=Number(v.value)===quiz[i].answer;if(correct)score++;document.getElementById('ex'+i).textContent=(correct?'✓ Correct. ':'✗ Review: ')+quiz[i].explain;}document.getElementById('score').value=score;document.getElementById('grade').textContent='Score: '+score+'/'+quiz.length+' — saving…';document.getElementById('quizform').submit();}
+function showLanguage(language){document.getElementById('english').hidden=language!=='english';document.getElementById('urdu').hidden=language!=='urdu';}
+function chooseVoice(language){const voices=window.speechSynthesis.getVoices();const preferences=language==='urdu'?['ur-PK','ur-IN','hi-IN']:['en-GB','en-IN','en-US'];for(const wanted of preferences){const found=voices.find(v=>v.lang.toLowerCase().replace('_','-')===wanted.toLowerCase());if(found)return found;}return null;}
+function speakText(text,language){if(!('speechSynthesis' in window)){alert('Is browser mein voice reading supported nahi. Chrome ya Edge try karein.');return;}if(!text.trim())return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);const voice=chooseVoice(language);if(voice){utterance.voice=voice;utterance.lang=voice.lang;}else{utterance.lang=language==='urdu'?'ur-PK':'en-GB';}utterance.rate=0.88;window.speechSynthesis.speak(utterance);}
+function speakLesson(language){const element=document.getElementById(language);speakText(element.innerText,language);}
+function speakAnswer(language){speakText(bilingualAnswer[language]||'',language);}
+async function askTeacher(){const question=document.getElementById('question').value.trim();const status=document.getElementById('teacherStatus');const answerBox=document.getElementById('answer');if(!question)return;status.textContent='AI Teacher is preparing an explanation in English and Urdu…';answerBox.hidden=true;try{const response=await fetch('{{url_for('ask')}}',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:question,lesson_id:lessonId})});const data=await response.json();if(data.error){status.textContent=data.error;return;}bilingualAnswer={english:data.english||'',urdu:data.urdu||''};document.getElementById('answerEnglish').textContent=bilingualAnswer.english;document.getElementById('answerUrdu').textContent=bilingualAnswer.urdu;answerBox.hidden=false;status.textContent='Explanation ready. Choose English or Urdu voice below.';}catch(error){status.textContent='Connection error. Please check your internet and try again.';}}
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=()=>{};}
+</script>
+{% endblock %}

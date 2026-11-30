@@ -1,0 +1,9 @@
+🎓 O Level AI Schooling SystemCambridge-aligned learning · Classes 2–8
+{% if session.get('uid') %}
+{{session.get('name')}} · {{session.get('role')}} Change password Logout
+{% endif %}
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}
+{{message}}
+{% endfor %}{% endwith %}{% block content %}{% endblock %}
+Private testing version · Please review lesson accuracy before classroom use.
+{% block scripts %}{% endblock %}

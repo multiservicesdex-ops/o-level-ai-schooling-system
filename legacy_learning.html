@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Level AI Schooling System Online</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff7e6;--card:#fff;--ink:#2b2350;--sub:#6b6490;--p:#7c4dff;--m:#ff7043;--e:#26a69a;--ok:#2e9e5b;--bad:#e5484d;--line:#f0e2c4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1840;--card:#2a2358;--ink:#fff7e6;--sub:#c3bbea;--line:#413a78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1840;--card:#2a2358;--ink:#fff7e6;--sub:#c3bbea;--line:#413a78;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo 2','Noto Nastaliq Urdu',system-ui,sans-serif;font-size:17px}
+body.ur #app{font-family:'Noto Nastaliq Urdu','Baloo 2',serif;line-height:2.1}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+header{background:linear-gradient(135deg,#7c4dff,#ff7043);color:#fff;border-radius:22px;padding:18px;text-align:center}
+header h1{margin:0;font-size:1.45rem;font-weight:800}header p{margin:4px 0 0;opacity:.95}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;font-weight:700;background:var(--p);color:#fff}
+button.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+button.on{outline:3px solid #ffd54f}
+.tabs button{flex:1;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.topic{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;text-align:center;color:var(--ink)}
+.topic .em{font-size:2.4rem;display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;margin:12px 0}
+.pic{font-size:3.4rem;text-align:center;letter-spacing:4px;min-height:88px;animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.prog{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--e);transition:width .3s}
+.opt{display:block;width:100%;text-align:inherit;margin:8px 0;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+input{font:inherit;width:100%;padding:11px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.note{color:var(--sub);font-size:.9rem;text-align:center}
+.big{font-size:2.4rem;text-align:center}
+.load{text-align:center;padding:30px;font-size:1.2rem}.load b{display:inline-block;animation:bob 1s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+</style></head>
+<body><div class="wrap">
+<header><h1>🎓 O Level AI Schooling System Online</h1><p>Class 3–8 · Maths &amp; English · Bilkul muft (free)</p></header>
+<div class="bar" id="langbar"></div>
+<div id="app"></div>
+<p class="note">Cambridge Primary/Lower Secondary ke topics ke mutabiq, AI se bani hui lessons. Walidain/teacher ek baar zaroor check karein.</p>
+</div>
+<script>
+const C3={Maths:[["🔢","Place value (hundreds, tens, ones)"],["➕","Addition and subtraction up to 1000"],["✖️","Multiplication tables (2, 3, 4, 5, 10)"],["➗","Sharing and division"],["🍕","Fractions: halves and quarters"],["📐","2D and 3D shapes"],["📏","Length, mass and capacity"],["🕒","Telling the time"]],
+English:[["📖","Reading and comprehension"],["🔤","Nouns and verbs"],["🎨","Adjectives (describing words)"],["✍️","Sentences, capital letters, full stops"],["🔊","Phonics and spelling patterns"],["📝","Writing a short story"],["🗣️","Speaking and listening"],["🧩","Opposites and synonyms"]]};
+const mk=(m,e)=>({Maths:m.map(x=>x.split("|")),English:e.map(x=>x.split("|"))});
+const ALL={3:C3,
+4:mk(["🔢|Place value up to 10,000","✖️|Multiplication and division facts","🍕|Fractions and decimals (tenths)","📐|Angles and symmetry","📏|Perimeter and area","📊|Bar charts and data"],["📖|Reading comprehension","🔤|Tenses: past, present, future","🎨|Adverbs and adjectives","✍️|Paragraph writing","🔊|Prefixes and suffixes","💬|Direct speech and punctuation"]),
+5:mk(["🔢|Numbers up to 1,000,000","🍕|Fractions, decimals and percentages","✖️|Long multiplication and division","📐|Angles and 2D shapes","📏|Area and volume","📊|Averages and graphs"],["📖|Main idea and inference","🔤|Pronouns and conjunctions","✍️|Writing a letter","🎭|Similes and metaphors","🔊|Spelling rules","📝|Story writing with a plot"]),
+6:mk(["➖|Negative numbers","🍕|Adding and subtracting fractions","🔣|Ratio and proportion","🧮|Order of operations","📐|Angles, triangles and circles","📊|Mean, mode and median"],["📖|Comprehension and inference","🔤|Active and passive voice","📰|Writing a report","🎭|Figurative language","📝|Descriptive writing","🗣️|Debate and speaking"]),
+7:mk(["🔣|Algebra: expressions","➖|Integers and number lines","🍕|Fractions, decimals, percentages","📐|Geometry: angles and shapes","📏|Area and perimeter","📊|Data and probability"],["📖|Reading fiction","📰|Non-fiction texts","✍️|Writing to persuade","🔤|Grammar: clauses","📝|Narrative writing","🧩|Vocabulary in context"]),
+8:mk(["🔣|Algebra: equations","🔢|Indices and standard form","📐|Pythagoras and triangles","📏|Circles: circumference and area","📈|Graphs and straight lines","🎲|Probability"],["📖|Poetry and themes","📰|Writing a speech","✍️|Essay structure","🔤|Complex sentences","📝|Creative writing","🧩|Analysing a text"])};
+const TOPICS={get Maths(){return ALL[S.cls].Maths},get English(){return ALL[S.cls].English}};
+// Admin: Maths video links. Format: {c:3, topic:"Place value (hundreds, tens, ones)" ya "*" (poori class), title:"...", url:"https://..."}
+const VIDEOS=[];
+const S={cls:3,subj:"Maths",lang:"ur",les:null,i:0,q:0,score:0,watch:false,sample:null,cache:{}};
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const L=()=>S.lang==="ur"?`Urdu (اردو script, simple words for a Class ${S.cls} child)`:`simple English for a Class ${S.cls} child`;
+function bar(){$("#langbar").innerHTML=`<button class="alt ${S.lang=="ur"?"on":""}" data-l="ur">اردو</button><button class="alt ${S.lang=="en"?"on":""}" data-l="en">English</button><select id="vs" aria-label="Voice"></select>`;fillV();
+document.body.classList.toggle("ur",S.lang==="ur");
+$("#langbar").onclick=e=>{const l=e.target.dataset.l;if(l){S.lang=l;bar();S.les?lesson():home()}}}
+const pk=t=>"p:"+(S.cls==3?"":S.cls+":")+S.subj+":"+t;
+function getP(t){try{return JSON.parse(localStorage.getItem(pk(t)))}catch(e){return null}}
+function saveP(s,n){try{const o=getP(S.topic);if(!o||s>o.s)localStorage.setItem(pk(S.topic),JSON.stringify({s,n}))}catch(e){}}
+function badge(t){const o=getP(t);return o?"⭐".repeat(Math.max(1,Math.round(o.s/o.n*5)))+" "+o.s+"/"+o.n:"—"}
+function home(){speechSynthesis.cancel();S.les=null;
+app.innerHTML=`<div class="bar">${[3,4,5,6,7,8].map(c=>`<button class="${c==S.cls?"":"alt"}" data-c="${c}">Class ${c}</button>`).join("")}</div><div class="bar tabs">${Object.keys(TOPICS).map(k=>`<button class="${k==S.subj?"":"alt"}" data-s="${k}">${k=="Maths"?"🔢 Maths":"📚 English"}</button>`).join("")}</div>
+<p class="note">✅ ${TOPICS[S.subj].filter(t=>getP(t[1])).length}/${TOPICS[S.subj].length} topics mukammal (is phone par save)</p><div class="grid">${TOPICS[S.subj].map((t,i)=>`<button class="topic" data-t="${i}"><span class="em">${t[0]}</span>${esc(t[1])}<br><small>${badge(t[1])}</small></button>`).join("")}</div>`;
+app.onclick=e=>{const s=e.target.closest("[data-s]"),t=e.target.closest("[data-t]");const c=e.target.closest("[data-c]");if(c){S.cls=+c.dataset.c;home()}if(s){S.subj=s.dataset.s;home()}if(t)open(+t.dataset.t)}}
+async function open(i){const topic=TOPICS[S.subj][i][1],key=S.cls+S.subj+topic+S.lang;
+app.innerHTML=`<div class="load"><b>🧑‍🏫</b><br>Teacher aap ka sabaq bana rahe hain…</div>`;
+try{
+if(!S.sample)S.sample=await claude.use("sample");
+if(!S.sample){app.innerHTML=`<div class="card">AI teacher abhi is page par available nahi. Page ko claude.ai mein kholein.</div><button onclick="home()">⬅️ Wapas</button>`;return}
+if(!S.cache[key]){const p=`You are a warm, fun Class ${S.cls} teacher. Follow the Cambridge ${S.cls<7?"Primary":"Lower Secondary"} Stage ${S.cls} ${S.subj} curriculum framework. Topic: "${topic}". Write in ${L()}. Return ONLY JSON: {"title":str,"slides":[6 items {"emoji":"1-8 emoji forming a clear picture/counting visual","heading":str,"text":"2-3 short sentences with a Pakistani child-friendly example"${S.lang==="ur"?',"voice":"the heading and text transliterated into Devanagari script, same Urdu words, for an Indian/Pakistani text-to-speech voice"':""}}],"quiz":[5 items {"q":str,"options":[4 short strings],"answer":0-3 index,"explain":str}]}. Maths numbers must be correct.`;
+S.cache[key]=await S.sample.json(p)}
+S.les=S.cache[key];S.i=0;S.q=0;S.score=0;S.topic=topic;lesson()
+}catch(err){app.innerHTML=`<div class="card">Maaf kijiye, sabaq nahi ban saka. Dobara koshish karein.</div><button onclick="home()">⬅️ Wapas</button>`}}
+function fillV(){const s=$("#vs");if(!s)return;const v=speechSynthesis.getVoices().filter(x=>/^(ur|hi|en[-_]IN|en[-_]PK)/i.test(x.lang));s.innerHTML=`<option value="">🔊 Awaz: Auto</option>`+v.map(x=>`<option value="${esc(x.name)}" ${x.name===S.vname?"selected":""}>${esc(x.name)} (${esc(x.lang)})</option>`).join("");s.style.cssText="font:inherit;padding:9px;border-radius:12px;max-width:250px";s.onchange=()=>{S.vname=s.value;say(S.lang==="ur"?"السلام علیکم! چلیے پڑھتے ہیں۔":"Hello! Let us learn together.",null,"अस्सलाम अलैकुम! चलिए पढ़ते हैं।")}}
+function pick(prefs){const v=speechSynthesis.getVoices();for(const p of prefs){const f=v.find(x=>x.lang.replace("_","-").toLowerCase()===p.toLowerCase());if(f)return f}return null}
+function say(t,done,alt){speechSynthesis.cancel();let v,txt=t,lang;
+const mv=S.vname&&speechSynthesis.getVoices().find(x=>x.name===S.vname);
+if(mv){v=mv;lang=mv.lang;if(S.lang==="ur"&&/^hi/i.test(lang)&&alt)txt=alt}else if(S.lang==="ur"){v=pick(["ur-PK","ur-IN"]);if(v)lang=v.lang;else{v=pick(["hi-IN"]);if(v&&alt){txt=alt;lang="hi-IN"}else lang="ur-PK"}}
+else{v=pick(["en-IN","en-PK","en-GB"]);lang=v?v.lang:"en-IN"}
+const u=new SpeechSynthesisUtterance(txt);if(v)u.voice=v;u.lang=lang;u.rate=.85;if(done)u.onend=done;speechSynthesis.speak(u)}
+speechSynthesis.onvoiceschanged=fillV;
+function vidCard(){if(S.subj!=="Maths")return"";const v=VIDEOS.filter(x=>x.c==S.cls&&(x.topic==="*"||x.topic===S.topic)&&/^https:\/\//.test(x.url));if(!v.length)return"";return `<div class="card"><b>🎥 Video dekhein</b>${v.map(x=>`<p><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">▶️ ${esc(x.title)}</a></p>`).join("")}</div>`}
+function lesson(){const d=S.les.slides[S.i],n=S.les.slides.length;
+app.innerHTML=`<div class="card"><div class="prog"><i style="width:${(S.i+1)/n*100}%"></i></div>
+<h2 style="text-align:center;color:var(--m)">${esc(S.les.title)}</h2>
+<div class="pic">${esc(d.emoji)}</div><h3 style="text-align:center">${esc(d.heading)}</h3><p>${esc(d.text)}</p>
+<div class="bar"><button class="alt" id="prev">⬅️</button><button id="say">🔊 Suniye</button><button id="watch">▶️ Dekhein (auto)</button><button class="alt" id="next">➡️</button></div></div>
+<div class="card"><b>🙋 Teacher se poochein</b><div style="display:flex;gap:8px;margin-top:8px"><input id="ask" placeholder="${S.lang=="ur"?"اپنا سوال لکھیں":"Type your question"}"><button id="go">Pooch</button></div><div id="ans" style="margin-top:10px"></div></div>
+${vidCard()}${S.subj==="Maths"?`<div class="card"><b>🧮 Sawal likhein, video mein hal dekhein</b><div style="display:flex;gap:8px;margin-top:8px"><input id="mq" placeholder="${S.lang=="ur"?"مثلاً 245 + 378":"e.g. 245 + 378"}"><button id="sg">Hal karo</button></div><div id="sv" style="margin-top:8px"></div></div>`:""}
+<div class="bar"><button class="alt" onclick="home()">🏠 Ghar</button>${S.les.solve?`<button class="alt" onclick="S.les=S.back;S.i=0;S.watch=false;lesson()">⬅️ Sabaq par wapas</button>`:S.i==n-1?`<button style="background:var(--m)" onclick="quiz()">📝 Test shuru karein</button>`:""}</div>`;
+$("#prev").onclick=()=>{S.watch=false;if(S.i>0){S.i--;lesson()}};
+$("#next").onclick=()=>{S.watch=false;if(S.i<n-1){S.i++;lesson()}};
+$("#say").onclick=()=>say(d.heading+". "+d.text,null,d.voice);
+$("#watch").onclick=()=>{S.watch=true;play()};
+$("#go").onclick=ask;if($("#sg"))$("#sg").onclick=solve;if(S.watch)play()}
+async function solve(){const q=$("#mq").value.trim();if(!q)return;const a=$("#sv");a.textContent="⏳ Teacher hal likh rahe hain…";
+try{const r=await S.sample.json(`You are a Class ${S.cls} Maths teacher (Cambridge). Solve this step by step for a child: "${q}". Write in ${L()}. Return ONLY JSON: {"title":str,"slides":[4-7 items {"emoji":"draw the numbers with objects, e.g. 🍎🍎🍎 + 🍎🍎","heading":str,"text":"one short step showing the calculation"${S.lang==="ur"?',"voice":"heading and text transliterated into Devanagari script, same Urdu words"':""}}]}. The last slide states the final answer. Every calculation must be exactly correct.`);
+if(!r||!r.slides||!r.slides.length)throw 0;
+S.back=S.back&&S.les.solve?S.back:S.les;S.les={title:r.title,slides:r.slides,quiz:[],solve:1};S.i=0;S.watch=true;lesson()}catch(e){a.textContent="Dobara koshish karein."}}
+function play(){const d=S.les.slides[S.i];say(d.heading+". "+d.text,()=>{if(S.watch&&S.i<S.les.slides.length-1){setTimeout(()=>{S.i++;lesson()},600)}else S.watch=false},d.voice)}
+async function ask(){const q=$("#ask").value.trim();if(!q)return;const a=$("#ans");a.textContent="⏳ …";
+try{const r=await S.sample(`You are a kind Class ${S.cls} teacher (Cambridge). Lesson topic: ${S.topic}. Child asks: "${q}". Answer in ${L()}, max 4 short sentences, with one example. If the question is not about studies, gently bring the child back to the lesson.`,{cache:false});a.textContent=r.text;}catch(e){a.textContent="Dobara koshish karein."}}
+function quiz(){speechSynthesis.cancel();const Q=S.les.quiz;
+if(S.q>=Q.length){const st=Math.round(S.score/Q.length*5);saveP(S.score,Q.length);app.innerHTML=`<div class="card"><div class="big">${"⭐".repeat(st)||"💪"}</div><h2 style="text-align:center">${S.score} / ${Q.length}</h2><p style="text-align:center">${S.score>=4?"Shabash! 🎉":"Koi baat nahi, dobara sabaq dekhein aur koshish karein. 💪"}</p><div class="bar"><button onclick="S.i=0;lesson()">🔁 Sabaq dobara</button><button class="alt" onclick="home()">🏠 Ghar</button></div></div>`;return}
+const q=Q[S.q];app.innerHTML=`<div class="card"><div class="prog"><i style="width:${S.q/Q.length*100}%"></i></div><h3>${S.q+1}. ${esc(q.q)}</h3>${q.options.map((o,i)=>`<button class="opt" data-o="${i}">${esc(o)}</button>`).join("")}<div id="fb"></div></div>`;
+app.onclick=e=>{const b=e.target.closest("[data-o]");if(!b||b.disabled)return;const c=+b.dataset.o===q.answer;if(c)S.score++;
+app.querySelectorAll(".opt").forEach((x,i)=>{x.disabled=true;if(i===q.answer)x.classList.add("right")});if(!c)b.classList.add("wrong");
+$("#fb").innerHTML=`<p>${c?"✅ Bilkul sahi!":"❌ Koi baat nahi."} ${esc(q.explain)}</p><button id="nx">Agla ➡️</button>`;$("#nx").onclick=()=>{S.q++;quiz()}}}
+bar();home();
+</script></body></html>
